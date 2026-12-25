@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-<title>Never Have I Ever</title>
-<meta name="description" content="A sharper Never Have I Ever deck. 182 hand-picked questions, four moods, and room for your own.">
+<title>Fingers · the never have I ever game</title>
+<meta name="description" content="Fingers: the never have I ever game. 301 questions across four decks, scoring that keeps the room honest, and room for your own.">
 <meta name="theme-color" content="#08070f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NHIE">
-<meta property="og:title" content="Never Have I Ever">
-<meta property="og:description" content="A sharper Never Have I Ever deck. 182 hand-picked questions, four moods, and room for your own.">
+<meta name="apple-mobile-web-app-title" content="Fingers">
+<meta property="og:title" content="Fingers">
+<meta property="og:description" content="Fingers: the never have I ever game. 301 questions across four decks, scoring that keeps the room honest, and room for your own.">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -50,8 +50,8 @@ body::before{
 /* ---------- home ---------- */
 .home{padding:calc(28px + var(--safe-t)) 20px calc(20px + var(--safe-b));gap:22px;overflow-y:auto}
 .brand{display:flex;align-items:flex-start;gap:12px}
-.mark{margin-top:3px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
-  background:linear-gradient(140deg,#7c3aed,#ec4899);box-shadow:0 10px 30px rgba(236,72,153,.35)}
+.mark{margin-top:3px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+  background:linear-gradient(140deg,#7c3aed,#e11d48 55%,#f97316);box-shadow:0 10px 30px rgba(225,29,72,.38)}
 h1{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:800}
 .tag{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.45;max-width:30ch}
 .block{display:flex;flex-direction:column;gap:10px}
@@ -183,10 +183,19 @@ input::placeholder,textarea::placeholder{color:#6f688c}
 <!-- ============ HOME ============ -->
 <section id="home" class="screen home">
   <div class="brand">
-    <div class="mark">🍸</div>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="86 76 300 340" width="30" height="30" fill="#fff">
+        <rect x="150" y="240" width="212" height="168" rx="56"/>
+        <rect x="158" y="118" width="46" height="150" rx="23"/>
+        <rect x="212" y="86" width="46" height="180" rx="23"/>
+        <rect x="266" y="96" width="46" height="170" rx="23"/>
+        <rect x="320" y="132" width="46" height="136" rx="23"/>
+        <rect x="96" y="250" width="46" height="120" rx="23" transform="rotate(-38 119 310)"/>
+      </svg>
+    </div>
     <div>
-      <h1>Never Have I Ever</h1>
-      <p class="tag">Four decks, 182 questions, zero ads. Pick a mood, pass the phone, and let the room get honest.</p>
+      <h1>Fingers</h1>
+      <p class="tag">The never have I ever game, with scoring. Four decks, 301 questions, zero ads. Pass the phone and let the room get honest.</p>
     </div>
   </div>
 
@@ -346,7 +355,31 @@ const DECKS = {
     "eaten dessert first and called it dinner",
     "pretended to be on a call in a shop to avoid a salesperson",
     "kept a straight face through the worst joke of the night",
-    "spent more on a phone case than on the phone’s insurance"
+    "spent more on a phone case than on the phone’s insurance",
+    "spent twenty minutes looking for my phone while holding it",
+    "clapped at the end of a movie in a cinema",
+    "said “come in” when someone knocked on a bathroom door",
+    "sent a screenshot of a chat to the person in the chat",
+    "replied “haha” to a message that needed a real answer",
+    "eaten cereal for dinner and felt fancy about it",
+    "looked for my glasses while wearing them",
+    "laughed at my own joke before finishing it",
+    "worn the same shirt three days in a row and called it a wardrobe",
+    "said “I’m not hungry” and then ate half of someone else’s plate",
+    "put something in a safe place and never found it again",
+    "taken a selfie in a bathroom mirror at a wedding",
+    "left a group chat without saying anything",
+    "unfollowed someone and then checked their profile anyway",
+    "lied about the time I woke up",
+    "pretended to be on a diet while ordering fries",
+    "cried at a dog video at 2 a.m.",
+    "walked around the house looking for something I was holding",
+    "told a story from a dream as if it really happened",
+    "cheered for the wrong team for the first ten minutes",
+    "used my phone flashlight in daylight",
+    "rehearsed a comeback three hours too late",
+    "bought something because the packaging was nice",
+    "pretended to read the terms and conditions",
   ]},
   party: { label: "Party", q: [
     "lied to get out of a wedding",
@@ -397,7 +430,42 @@ const DECKS = {
     "fallen for someone in one night and told the whole group",
     "started a rumour and watched it come back to me",
     "spent a whole salary on one weekend",
-    "said “I’ll be there in ten” from another city"
+    "said “I’ll be there in ten” from another city",
+    "sang karaoke with no idea of the lyrics",
+    "faked being sick to skip work the next day",
+    "been carried home by friends",
+    "started a fight in a group chat",
+    "lied about my salary",
+    "woken up with a number in my phone and no memory of how",
+    "spent the rent money on a night out",
+    "crashed a wedding I was not invited to",
+    "told my parents I was at a friend’s house when I was not",
+    "danced with a stranger for a free shot",
+    "been kicked out of a taxi",
+    "broken a promise to a friend in front of everyone",
+    "sang in the street at 3 a.m. with strangers",
+    "bet money on something stupid and lost",
+    "lied about knowing the DJ to get into the booth",
+    "taken a photo of a celebrity without asking",
+    "used a friend’s name to get a discount",
+    "pretended to be the manager to fix something",
+    "slept on a beach and woke up in the sun",
+    "walked home four kilometres because I had no taxi money",
+    "kissed a stranger on New Year’s and never got their name",
+    "borrowed something and never returned it",
+    "left my wallet at a bar and got it back with a note",
+    "sneaked into a hotel pool",
+    "thrown a party somewhere I had no permission to be",
+    "eaten someone else’s delivery from the lobby",
+    "gotten into an argument with a bouncer",
+    "spent a whole day lying about one small thing",
+    "agreed to a dare I regretted immediately",
+    "been the reason a whole plan got cancelled",
+    "sent a text I meant to delete",
+    "told someone I loved them by accident",
+    "cheated in a game we were playing for money",
+    "bought a round I could not afford",
+    "pretended to be from another city to sound interesting",
   ]},
   spicy: { label: "Spicy", q: [
     "kissed someone whose name I learned five minutes earlier",
@@ -445,7 +513,46 @@ const DECKS = {
     "flirted with someone in front of my ex on purpose",
     "had a date so bad I left through the bathroom",
     "caught feelings for someone I was only supposed to mess with",
-    "been someone’s second choice and stayed anyway"
+    "been someone’s second choice and stayed anyway",
+    "gone all the way on the first date",
+    "kissed two people in the same night",
+    "had a thing with two people who knew each other",
+    "slept with someone I met that same day",
+    "texted someone while in bed with someone else",
+    "had a secret thing with a friend’s roommate",
+    "been caught by a sibling",
+    "lied about how many people I have been with",
+    "made out with someone in their parents’ house",
+    "sent a message I regret to someone I wanted",
+    "had a crush on my best friend’s partner",
+    "spent the night somewhere I told everyone I did not",
+    "hooked up with someone and got their name wrong",
+    "parked the car somewhere we should not have stopped",
+    "had a thing with someone older who was taken",
+    "kissed someone in a swimming pool at night",
+    "wanted someone in this room and never said it",
+    "been somebody’s secret for months",
+    "sent a photo I would not want on a screen in this room",
+    "gone to a date’s place first and dinner after",
+    "had a thing with a friend and broke the group",
+    "been with someone while thinking about someone else",
+    "checked into a hotel and did not sleep much",
+    "lied to get someone into my room",
+    "made out on a balcony at a party",
+    "had a summer I never told my family about",
+    "asked for someone’s number and got a fake one",
+    "gone home with a friend’s cousin",
+    "been the other person",
+    "kissed someone at a wedding in front of their family",
+    "kept someone’s clothes as a souvenir",
+    "stayed out all night and told everyone I was home",
+    "had a thing with a coworker and hid it",
+    "done something I would never tell my mother",
+    "sent a text meant for my partner to my mother",
+    "had a one-night stand turn into a relationship",
+    "made a move on someone who said no and stayed friends",
+    "had a thing with someone in a car I did not own",
+    "been in love with someone I could not have",
   ]},
   deep: { label: "Deep", q: [
     "pretended to be fine when I was not",
@@ -487,7 +594,28 @@ const DECKS = {
     "cried on a phone call and blamed the signal",
     "wanted to start over with someone and never said it",
     "kept doing something because quitting felt like losing",
-    "felt proud of a version of myself nobody else saw"
+    "felt proud of a version of myself nobody else saw",
+    "called a parent just to hear their voice",
+    "pretended to be happy for someone I was jealous of",
+    "felt empty on a day everyone was celebrating me",
+    "wanted to say sorry and never did",
+    "chosen work over someone I loved",
+    "felt like a failure while everyone praised me",
+    "been the friend who disappeared",
+    "kept a promise I did not want to keep",
+    "lied about being okay to my own mother",
+    "noticed someone was hurting and said nothing",
+    "let someone believe something that was not true",
+    "missed a funeral I should have gone to",
+    "apologised years later and got ignored",
+    "felt proud of something nobody else noticed",
+    "spent years trying to please the wrong people",
+    "been afraid of being forgotten",
+    "stayed silent when it cost someone",
+    "wished I could apologise to someone who is gone",
+    "felt closer to a friend’s family than my own",
+    "told the truth when a lie would have been kinder",
+    "pretended to forget something so I would not have to fight about it",
   ]}
 };
 
