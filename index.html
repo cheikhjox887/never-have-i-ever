@@ -103,7 +103,7 @@ input::placeholder,textarea::placeholder{color:#6f688c}
 .info b{color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 
 /* ---------- play ---------- */
-.play{padding:calc(10px + var(--safe-t)) 16px calc(14px + var(--safe-b));gap:12px;overflow:hidden}
+.play{padding:calc(10px + var(--safe-t)) 16px calc(12px + var(--safe-b));gap:9px;overflow:hidden}
 .topbar{display:flex;align-items:center;gap:10px}
 .iconbtn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
   color:var(--ink);font-size:18px;display:grid;place-items:center;cursor:pointer}
@@ -111,7 +111,7 @@ input::placeholder,textarea::placeholder{color:#6f688c}
 .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .35s ease}
 .stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px 0}
 .card{
-  width:100%;max-width:520px;min-height:min(52vh,420px);border-radius:32px;padding:24px;
+  width:100%;max-width:520px;min-height:min(42vh,360px);border-radius:32px;padding:24px;
   display:flex;flex-direction:column;justify-content:space-between;gap:18px;cursor:pointer;
   background:linear-gradient(150deg,var(--a),var(--b));color:#fff;position:relative;overflow:hidden;
   box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28);
@@ -144,7 +144,13 @@ input::placeholder,textarea::placeholder{color:#6f688c}
 .dots{display:flex;gap:3px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#a855f7;display:block}
 .dots i.gone{background:rgba(255,255,255,.18)}
+.turnbar{font-size:12px;color:var(--muted);text-align:center;letter-spacing:.08em;text-transform:uppercase;font-weight:800;min-height:14px}
+.vote{display:flex;gap:10px}
+.vote .btn{flex:1;padding:15px 8px;font-size:14px;letter-spacing:.03em}
+.vote .no{background:rgba(255,255,255,.07);color:#efeaff;border:1px solid var(--line)}
+.vote .yes{background:linear-gradient(120deg,#22c55e,#10b981);color:#04120b;box-shadow:0 12px 28px rgba(16,185,129,.35)}
 .controls{display:flex;gap:10px}
+.controls .btn{padding:13px 16px;font-size:15px}
 .controls .btn{flex:1}
 .hint{text-align:center;font-size:11px;color:#6f688c;margin:0}
 
@@ -223,6 +229,15 @@ input::placeholder,textarea::placeholder{color:#6f688c}
     <button class="btn ghost wide" id="openAdd">＋ Add a question</button>
   </div>
 
+  <div class="block">
+    <div class="label"><h2>Play with friends</h2><span class="note" id="codeNote"></span></div>
+    <div class="row">
+      <button class="btn ghost" id="callBtn" style="flex:1">📹 Video call</button>
+      <button class="btn ghost" id="inviteBtn" style="flex:1">Invite friends</button>
+    </div>
+    <p class="micro" id="codeLine"></p>
+  </div>
+
   <div class="block" style="margin-top:auto">
     <div class="info">
       <b>How to play</b>
@@ -257,6 +272,11 @@ input::placeholder,textarea::placeholder{color:#6f688c}
   </div>
 
   <div class="players" id="playersRow"></div>
+  <div class="turnbar" id="turnBar"></div>
+  <div class="vote">
+    <button class="btn no" id="noBtn">I have not</button>
+    <button class="btn yes" id="yesBtn">I have</button>
+  </div>
 
   <div class="controls">
     <button class="btn ghost" id="skipBtn">Skip</button>
@@ -634,7 +654,9 @@ const state = {
   queue: [],
   i: 0,
   played: 0,
-  locked: false
+  turn: 0,
+  locked: false,
+  room: LS.get("nhi.room", "")
 };
 
 const $ = (s, r=document) => r.querySelector(s);
@@ -654,6 +676,22 @@ function save(){
   LS.set("nhi.mode", state.mode);
   LS.set("nhi.decks", state.decks);
   LS.set("nhi.custom", state.custom);
+}
+function makeRoom(){
+  const A = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  let c = "";
+  for (let i = 0; i < 4; i++) c += A[Math.floor(Math.random() * A.length)];
+  return c;
+}
+function roomCode(){
+  if (!state.room){ state.room = makeRoom(); LS.set("nhi.room", state.room); }
+  return state.room;
+}
+function callUrl(){ return "https://meet.jit.si/fingers-" + roomCode(); }
+function renderRoom(){
+  const code = roomCode();
+  byId("codeNote").textContent = "call room " + code;
+  byId("codeLine").textContent = "Open the video call, send the same link to your friends, and everyone lands in the same room. The call runs on Jitsi in a new tab.";
 }
 function tierLabel(t){
   if (t === "mine") return "Yours";
@@ -761,6 +799,7 @@ function startGame(scoring){
   state.queue = shuffle(p);
   state.i = 0;
   state.played = 0;
+  state.turn = 0;
   show("play");
   renderCard();
   renderPlayPlayers();
@@ -819,9 +858,36 @@ function finish(){
   show("end");
 }
 
+function renderTurn(){
+  const bar = byId("turnBar");
+  if (!state.scoring || !state.players.length){ bar.textContent = ""; return; }
+  const p = state.players[state.turn];
+  bar.textContent = p ? p.name + " · " + (state.turn + 1) + " of " + state.players.length : "";
+}
+function vote(done){
+  if (!state.scoring || !state.players.length){ advance(1); return; }
+  const p = state.players[state.turn];
+  if (!p){ advance(1); return; }
+  if (done){
+    if (state.mode === "fingers"){ if (p.fingers > 0) p.fingers -= 1; }
+    else { p.points += 1; }
+    save();
+  }
+  buzz(8);
+  state.turn += 1;
+  if (state.turn >= state.players.length){
+    state.turn = 0;
+    renderPlayPlayers();
+    advance(1);
+  } else {
+    renderPlayPlayers();
+  }
+}
+
 function renderPlayPlayers(){
   const row = byId("playersRow");
   row.innerHTML = "";
+  renderTurn();
   if (!state.scoring || !state.players.length){ row.classList.add("hidden"); return; }
   row.classList.remove("hidden");
   state.players.forEach(function(p, idx){
@@ -965,10 +1031,19 @@ byId("backBtn2").addEventListener("click", function(){ show("home"); });
 byId("homeBtn").addEventListener("click", function(){ show("home"); renderDecks(); updateStart(); });
 byId("againBtn").addEventListener("click", function(){
   state.queue = shuffle(pool());
-  state.i = 0; state.played = 0;
+  state.i = 0; state.played = 0; state.turn = 0;
   show("play"); renderCard(); renderPlayPlayers();
 });
 byId("card").addEventListener("click", function(){ advance(1); });
+byId("yesBtn").addEventListener("click", function(e){ e.stopPropagation(); vote(true); });
+byId("noBtn").addEventListener("click", function(e){ e.stopPropagation(); vote(false); });
+byId("callBtn").addEventListener("click", function(){ window.open(callUrl(), "_blank", "noopener"); });
+byId("inviteBtn").addEventListener("click", function(){
+  const text = "Play Fingers: https://cheikhjox887.github.io/never-have-i-ever/  ·  video call room: " + roomCode();
+  if (navigator.share){ navigator.share({ title: "Fingers", text: text, url: "https://cheikhjox887.github.io/never-have-i-ever/" }).catch(function(){}); return; }
+  if (navigator.clipboard){ navigator.clipboard.writeText(text).then(function(){ toast("Invite copied"); }).catch(function(){ toast(text); }); return; }
+  toast(text);
+});
 
 $$("#modeSeg button").forEach(function(b){
   b.addEventListener("click", function(){
@@ -1010,7 +1085,7 @@ document.addEventListener("keydown", function(e){
 });
 
 /* boot */
-renderDecks(); renderPlayers(); renderMine(); updateStart(); renderTierChips(); updatePreview();
+renderDecks(); renderPlayers(); renderMine(); updateStart(); renderTierChips(); updatePreview(); renderRoom();
 if (location.hash === "#play"){ startGame(true); }
 </script>
 </body>
