@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>Never Have I Ever</title>
+<meta name="description" content="A sharper Never Have I Ever deck. 182 hand-picked questions, four moods, and room for your own.">
+<meta name="theme-color" content="#08070f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NHIE">
+<meta property="og:title" content="Never Have I Ever">
+<meta property="og:description" content="A sharper Never Have I Ever deck. 182 hand-picked questions, four moods, and room for your own.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#08070f;
+  --ink:#f6f4ff;
+  --muted:#9a93b8;
+  --line:rgba(255,255,255,.10);
+  --panel:rgba(255,255,255,.045);
+  --radius:28px;
+  --a:#7c3aed; --b:#ec4899;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none;
+}
+body::before{
+  content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(48% 38% at 18% 8%, rgba(124,58,237,.38), transparent 70%),
+    radial-gradient(42% 34% at 86% 16%, rgba(236,72,153,.30), transparent 70%),
+    radial-gradient(50% 40% at 50% 96%, rgba(14,165,233,.22), transparent 72%);
+  filter:blur(8px);
+}
+.wrap{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column}
+.screen{display:flex;flex-direction:column;flex:1;min-height:0}
+.hidden{display:none!important}
+
+/* ---------- home ---------- */
+.home{padding:calc(28px + var(--safe-t)) 20px calc(20px + var(--safe-b));gap:22px;overflow-y:auto}
+.brand{display:flex;align-items:flex-start;gap:12px}
+.mark{margin-top:3px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(140deg,#7c3aed,#ec4899);box-shadow:0 10px 30px rgba(236,72,153,.35)}
+h1{font-size:30px;line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:800}
+.tag{color:var(--muted);font-size:14px;margin:6px 0 0;line-height:1.45;max-width:30ch}
+.block{display:flex;flex-direction:column;gap:10px}
+.label{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.label h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
+.label .note{font-size:12px;color:#6f688c}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  padding:10px 14px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .12s ease,border-color .18s,background .18s;
+}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{border-color:transparent;background:linear-gradient(120deg,var(--a),var(--b));box-shadow:0 8px 24px rgba(124,58,237,.35)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.6}
+.chip[data-deck="warmup"]{--a:#22d3ee;--b:#34d399}
+.chip[data-deck="party"]{--a:#f59e0b;--b:#f43f5e}
+.chip[data-deck="spicy"]{--a:#f43f5e;--b:#a855f7}
+.chip[data-deck="deep"]{--a:#6366f1;--b:#0ea5e9}
+.chip[data-deck="mine"]{--a:#a3e635;--b:#22d3ee}
+.row{display:flex;gap:8px}
+input[type=text],textarea,select{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);
+  border-radius:16px;padding:14px 16px;font-size:16px;font-family:inherit;outline:none;
+}
+input[type=text]:focus,textarea:focus{border-color:rgba(167,139,250,.75);background:rgba(255,255,255,.09)}
+input::placeholder,textarea::placeholder{color:#6f688c}
+.btn{
+  border:0;border-radius:16px;padding:15px 18px;font-size:16px;font-weight:700;font-family:inherit;
+  cursor:pointer;color:#0b0714;background:#fff;transition:transform .12s ease,opacity .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(120deg,#a855f7,#ec4899);color:#fff;box-shadow:0 14px 34px rgba(168,85,247,.4)}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:600}
+.btn.wide{width:100%}
+.btn.small{padding:10px 14px;font-size:14px;border-radius:12px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.plist{display:flex;flex-wrap:wrap;gap:8px;min-height:0}
+.ptag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid var(--line);
+  padding:8px 10px 8px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.ptag button{background:none;border:0;color:#8b84a8;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px}
+.seg{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;
+  padding:10px 8px;border-radius:10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:#fff}
+.micro{font-size:12px;color:#6f688c;line-height:1.5;margin:0}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;
+  display:flex;flex-direction:column;gap:5px;font-size:13px;line-height:1.5;color:var(--muted)}
+.info b{color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- play ---------- */
+.play{padding:calc(10px + var(--safe-t)) 16px calc(14px + var(--safe-b));gap:12px;overflow:hidden}
+.topbar{display:flex;align-items:center;gap:10px}
+.iconbtn{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);font-size:18px;display:grid;place-items:center;cursor:pointer}
+.bar{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#a855f7,#ec4899);transition:width .35s ease}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px 0}
+.card{
+  width:100%;max-width:520px;min-height:min(52vh,420px);border-radius:32px;padding:24px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:18px;cursor:pointer;
+  background:linear-gradient(150deg,var(--a),var(--b));color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .28s ease;
+  touch-action:pan-y;
+}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 90% 0%,rgba(255,255,255,.22),transparent 60%);pointer-events:none}
+.card.out{transform:translateX(-120%) rotate(-7deg);opacity:0}
+.card.in{transform:translateX(120%) rotate(7deg);opacity:0}
+.card[data-tier="warmup"]{--a:#0e7490;--b:#10b981}
+.card[data-tier="party"]{--a:#b45309;--b:#e11d48}
+.card[data-tier="spicy"]{--a:#be123c;--b:#7c3aed}
+.card[data-tier="deep"]{--a:#1e3a8a;--b:#0284c7}
+.card[data-tier="mine"]{--a:#0f766e;--b:#65a30d}
+.card-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.9;position:relative;z-index:1}
+.card-mid{position:relative;z-index:1}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;font-weight:800;margin-bottom:12px}
+.statement{font-size:clamp(24px,7.2vw,34px);line-height:1.16;letter-spacing:-.02em;margin:0;font-weight:800}
+.card-foot{position:relative;z-index:1;font-size:12px;opacity:.75;letter-spacing:.04em}
+.players{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.players::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:16px;padding:10px 12px;
+  color:var(--ink);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-width:86px;text-align:left;
+  transition:transform .12s ease,background .2s,border-color .2s}
+.pchip:active{transform:scale(.96)}
+.pchip .nm{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.pchip .sc{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.pchip.hit{border-color:rgba(236,72,153,.65);background:rgba(236,72,153,.16)}
+.pchip.out{opacity:.5}
+.dots{display:flex;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#a855f7;display:block}
+.dots i.gone{background:rgba(255,255,255,.18)}
+.controls{display:flex;gap:10px}
+.controls .btn{flex:1}
+.hint{text-align:center;font-size:11px;color:#6f688c;margin:0}
+
+/* ---------- end ---------- */
+.end{display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;text-align:center;padding:20px 8px}
+.end h2{font-size:26px;margin:0;letter-spacing:-.02em}
+.end p{color:var(--muted);margin:0;font-size:14px;max-width:30ch;line-height:1.5}
+
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet .backdrop{position:absolute;inset:0;background:rgba(4,3,10,.72);backdrop-filter:blur(6px)}
+.sheet .panel{position:relative;width:100%;max-width:560px;background:#12101d;border:1px solid var(--line);
+  border-radius:26px 26px 0 0;padding:20px 18px calc(20px + var(--safe-b));display:flex;flex-direction:column;gap:14px;
+  animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.sheet textarea{min-height:96px;resize:none;line-height:1.4}
+.preview{font-size:13px;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;line-height:1.45}
+.preview b{color:#e9e4ff;font-weight:700}
+.sheet .actions{display:flex;gap:10px}
+.sheet .actions .btn{flex:1}
+.mylist{display:flex;flex-direction:column;gap:8px;max-height:34vh;overflow-y:auto}
+.myitem{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4}
+.myitem button{background:none;border:0;color:#8b84a8;font-size:15px;cursor:pointer;padding:0 2px}
+.toast{position:fixed;left:50%;bottom:calc(22px + var(--safe-b));transform:translate(-50%,20px);z-index:60;
+  background:#fff;color:#0b0714;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ HOME ============ -->
+<section id="home" class="screen home">
+  <div class="brand">
+    <div class="mark">🍸</div>
+    <div>
+      <h1>Never Have I Ever</h1>
+      <p class="tag">Four decks, 182 questions, zero ads. Pick a mood, pass the phone, and let the room get honest.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="label"><h2>Decks</h2><span class="note" id="deckCount"></span></div>
+    <div class="chips" id="deckChips"></div>
+  </div>
+
+  <div class="block">
+    <div class="label"><h2>Players</h2><span class="note">optional, for scoring</span></div>
+    <div class="row">
+      <input type="text" id="playerInput" placeholder="Add a name" autocomplete="off" maxlength="18">
+      <button class="btn ghost small" id="addPlayer" style="flex:0 0 auto">Add</button>
+    </div>
+    <div class="plist" id="playerList"></div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Scoring mode">
+      <button data-mode="fingers" aria-pressed="true">🖐 Fingers</button>
+      <button data-mode="points" aria-pressed="false">⭐ Points</button>
+    </div>
+    <p class="micro" id="modeHint">Everyone starts with 5 fingers. Did it? Put one down. Last one standing wins.</p>
+  </div>
+
+  <div class="block">
+    <div class="label"><h2>Your own questions</h2><span class="note" id="mineCount"></span></div>
+    <button class="btn ghost wide" id="openAdd">＋ Add a question</button>
+  </div>
+
+  <div class="block" style="margin-top:auto">
+    <div class="info">
+      <b>How to play</b>
+      <span>Read the card out loud. Everyone who has done it owns up: a finger down in Fingers mode, a point in Points mode. Last finger standing, or the most stories, wins the night.</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <button class="btn primary wide" id="startBtn">Start the game</button>
+    <button class="btn ghost wide" id="quickBtn">Quick play, no scoring</button>
+    <p class="micro" style="text-align:center">Works offline. Nothing leaves your phone.</p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play" class="screen play hidden">
+  <div class="topbar">
+    <button class="iconbtn" id="backBtn" aria-label="Back">←</button>
+    <div class="bar"><i id="progressBar"></i></div>
+    <button class="iconbtn" id="addTop" aria-label="Add a question">＋</button>
+  </div>
+
+  <div class="stage">
+    <div class="card" id="card" data-tier="party">
+      <div class="card-top"><span id="tierLabel">Party</span><span id="counter">1 / 1</span></div>
+      <div class="card-mid">
+        <div class="eyebrow">Never have I ever</div>
+        <p class="statement" id="statement">…</p>
+      </div>
+      <div class="card-foot">Tap the card for the next one</div>
+    </div>
+  </div>
+
+  <div class="players" id="playersRow"></div>
+
+  <div class="controls">
+    <button class="btn ghost" id="skipBtn">Skip</button>
+    <button class="btn primary" id="nextBtn">Next card</button>
+  </div>
+  <p class="hint">Tap a player's name when they have done it</p>
+</section>
+
+<!-- ============ END ============ -->
+<section id="end" class="screen play hidden">
+  <div class="topbar">
+    <button class="iconbtn" id="backBtn2" aria-label="Back">←</button>
+    <div class="bar"><i style="width:100%"></i></div>
+    <button class="iconbtn" id="addTop2" aria-label="Add a question">＋</button>
+  </div>
+  <div class="stage">
+    <div class="end">
+      <h2>That's the deck.</h2>
+      <p id="endStats">You went through every card.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px">
+        <button class="btn primary wide" id="againBtn">Shuffle and keep going</button>
+        <button class="btn ghost wide" id="homeBtn">Change decks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ADD SHEET ============ -->
+<div class="sheet hidden" id="sheet">
+  <div class="backdrop" id="sheetBackdrop"></div>
+  <div class="panel">
+    <h2>Add your own</h2>
+    <textarea id="qInput" maxlength="160" placeholder="…snuck into a concert without a ticket"></textarea>
+    <div class="preview" id="qPreview">Never have I ever <b>…</b></div>
+    <div class="chips" id="tierChips"></div>
+    <div class="actions">
+      <button class="btn ghost" id="sheetCancel">Cancel</button>
+      <button class="btn primary" id="sheetSave">Save question</button>
+    </div>
+    <div id="mineWrap" class="block hidden">
+      <div class="label"><h2>Saved</h2><span class="note" id="mineCount2"></span></div>
+      <div class="mylist" id="mineList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const DECKS = {
+  warmup: { label: "Warm-up", q: [
+    "pretended to be asleep to avoid a conversation",
+    "laughed at the worst possible moment",
+    "said “I’m five minutes away” while still in bed",
+    "eaten something off the floor and called it a rescue mission",
+    "clapped when the plane landed",
+    "sang the wrong lyrics with total confidence",
+    "walked into a glass door in public",
+    "waved back at someone who was not waving at me",
+    "faked a phone call to escape a conversation",
+    "googled myself",
+    "taken a photo of my food before touching it",
+    "said “you too” when the waiter said “enjoy your meal”",
+    "held a door for someone way too far away",
+    "snooped through a friend’s fridge",
+    "cried at a movie in front of people",
+    "pretended to understand a joke and laughed anyway",
+    "danced alone in an elevator",
+    "spent an hour picking a show and watched nothing",
+    "talked to a pet like it understood every word",
+    "texted the wrong person and panicked",
+    "eaten a whole pizza by myself",
+    "missed my stop because I was on my phone",
+    "used a towel way past its expiry date",
+    "pretended my phone rang to leave a boring party",
+    "rehearsed an argument in the shower",
+    "fallen asleep mid-text and sent gibberish",
+    "lied about having read a book everyone was talking about",
+    "ordered food right after eating",
+    "paid for a gym membership I never used",
+    "waved at a mannequin thinking it was a friend",
+    "cried over a haircut",
+    "blamed my phone for a message I never wrote",
+    "pretended to be busy while doing absolutely nothing",
+    "had a full argument with myself out loud",
+    "judged someone’s playlist and then secretly loved it",
+    "eaten the free bread and left without ordering",
+    "fallen asleep in a waiting room and missed my name",
+    "pretended to like a gift I hated",
+    "run for a bus that was already leaving",
+    "said “no worries” while very worried",
+    "taken a nap that ruined my whole sleep schedule",
+    "googled the answer during a quiz night",
+    "shown up to the wrong address on purpose to avoid someone",
+    "eaten dessert first and called it dinner",
+    "pretended to be on a call in a shop to avoid a salesperson",
+    "kept a straight face through the worst joke of the night",
+    "spent more on a phone case than on the phone’s insurance"
+  ]},
+  party: { label: "Party", q: [
+    "lied to get out of a wedding",
+    "been asked to leave a bar or club",
+    "sent a message to the wrong group chat and watched the world end",
+    "forgotten someone’s name right after we hooked up",
+    "flirted with someone to get a free drink",
+    "lied about my job to sound more interesting",
+    "gone home with someone I met that same night",
+    "taken something small from a hotel room",
+    "been caught talking about someone standing behind me",
+    "kissed someone in a bathroom at a party",
+    "pretended to be single for a night",
+    "had a crush on a friend’s partner",
+    "lied about how many people I have been with",
+    "taken a shot I did not want because everyone else was",
+    "texted an ex after midnight and regretted it by morning",
+    "broken something in a friend’s house and said nothing",
+    "been caught making out in a car",
+    "gone through someone’s phone",
+    "told a secret I swore to keep",
+    "faked a whole relationship for the family group chat",
+    "ghosted someone and then liked their photo",
+    "danced on a table",
+    "paid for a night out entirely in coins",
+    "gotten a tattoo or piercing I now regret",
+    "snuck into an event without a ticket",
+    "lied about my age to get into a place",
+    "been somebody’s secret",
+    "driven somewhere and had no memory of the drive",
+    "pretended to know a celebrity to impress a stranger",
+    "had a crush on a teacher",
+    "passed out and woken up somewhere strange",
+    "sent a voice note to the wrong person and deleted it fast",
+    "sat in the back seat while someone raced on the highway",
+    "lied on a first date about liking something I hate",
+    "ordered delivery at 4 a.m. and eaten it in bed",
+    "slept through an alarm and missed something I paid for",
+    "pretended my phone died to end an argument",
+    "hooked up with a friend’s ex",
+    "been caught in a lie so obvious it was painful",
+    "jumped a fence to get into a pool at night",
+    "shared a bed with someone and called it nothing",
+    "thrown up in a taxi",
+    "blamed the traffic on the highway while still at home",
+    "paid the parking guy double to “watch” the car",
+    "watched the sunrise on a rooftop with people I barely knew",
+    "fallen for someone in one night and told the whole group",
+    "started a rumour and watched it come back to me",
+    "spent a whole salary on one weekend",
+    "said “I’ll be there in ten” from another city"
+  ]},
+  spicy: { label: "Spicy", q: [
+    "kissed someone whose name I learned five minutes earlier",
+    "had a crush on a coworker",
+    "sent a risky photo",
+    "had a thing with someone in this room",
+    "hooked up in a place I absolutely should not have",
+    "gone on a date just for the free dinner",
+    "been in love with two people at once",
+    "lied about being busy to go on a date",
+    "kissed someone to make someone else jealous",
+    "had a friends-with-benefits deal that stayed secret",
+    "hooked up with someone much older than me",
+    "texted an ex at 3 a.m. and meant it",
+    "had a fling I never told a single friend about",
+    "been somebody’s rebound",
+    "used someone to get over someone else",
+    "had a crush on a friend’s sibling",
+    "lied about where I was sleeping",
+    "snuck someone into my house",
+    "had a one-night stand that lasted three days",
+    "dated two people at the same time",
+    "fallen for someone on a night out and never seen them again",
+    "kissed a friend and pretended it never happened",
+    "been caught staring at someone in this room",
+    "said “I love you” and did not mean it",
+    "had a thing for someone I should not have",
+    "kept a crush secret from everyone for years",
+    "left before they woke up",
+    "been jealous of a friend’s relationship",
+    "made a move on someone who was already taken",
+    "had a first date that ended at breakfast",
+    "lied to my parents about who I was with",
+    "been in a relationship I never told my friends about",
+    "gone back to someone I swore I was done with",
+    "flirted my way out of trouble",
+    "had a dream about someone in this room",
+    "been the reason a couple broke up",
+    "kissed someone on a dare",
+    "had a crush on someone twice my age",
+    "stayed out all night and lied about where I was",
+    "kept someone’s number saved under a fake name",
+    "been in the back of a car with someone I was not supposed to be with",
+    "agreed to “one drink” and got home at noon",
+    "flirted with someone in front of my ex on purpose",
+    "had a date so bad I left through the bathroom",
+    "caught feelings for someone I was only supposed to mess with",
+    "been someone’s second choice and stayed anyway"
+  ]},
+  deep: { label: "Deep", q: [
+    "pretended to be fine when I was not",
+    "held a grudge for more than a year",
+    "apologised without meaning it",
+    "lost a friend and never found out why",
+    "cried in a bathroom so no one would hear",
+    "told someone I was proud of them",
+    "changed myself to be liked",
+    "regretted something I said to a parent",
+    "felt alone in a room full of people",
+    "kept a secret from everyone I love",
+    "been the one who ended a friendship",
+    "written a message and never sent it",
+    "wished I could start a year over",
+    "said “I’m okay” while falling apart",
+    "forgiven someone who never apologised",
+    "felt proud of myself and told no one",
+    "missed someone I never dated",
+    "been scared of who I was becoming",
+    "helped someone and never told anyone",
+    "looked at an old photo and felt a whole year come back",
+    "been jealous of my own friend’s success",
+    "told someone how much they meant to me too late",
+    "let a friendship fade because I was too proud to text first",
+    "felt homesick for a place that was never really mine",
+    "pretended not to care when I cared the most",
+    "promised myself something and broke it",
+    "wanted to call someone and texted instead",
+    "been someone’s safe place",
+    "let go of something good because it felt too easy",
+    "sat in silence with someone and felt completely understood",
+    "taken the blame for something I did not do",
+    "watched someone I love make a mistake and said nothing",
+    "been embarrassed by how much I wanted something",
+    "felt like the odd one out in my own family",
+    "given someone a second chance I knew they would waste",
+    "been the person who checks on everyone and gets checked on by no one",
+    "cried on a phone call and blamed the signal",
+    "wanted to start over with someone and never said it",
+    "kept doing something because quitting felt like losing",
+    "felt proud of a version of myself nobody else saw"
+  ]}
+};
+
+const TIERS = ["warmup","party","spicy","deep","mine"];
+const LS = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+const state = {
+  players: LS.get("nhi.players", []),
+  mode: LS.get("nhi.mode", "fingers"),
+  decks: LS.get("nhi.decks", ["warmup","party","spicy"]),
+  custom: LS.get("nhi.custom", []),
+  scoring: true,
+  queue: [],
+  i: 0,
+  played: 0,
+  locked: false
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.prototype.slice.call(r.querySelectorAll(s));
+const byId = id => document.getElementById(id);
+
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function save(){
+  LS.set("nhi.players", state.players);
+  LS.set("nhi.mode", state.mode);
+  LS.set("nhi.decks", state.decks);
+  LS.set("nhi.custom", state.custom);
+}
+function tierLabel(t){
+  if (t === "mine") return "Yours";
+  return (DECKS[t] && DECKS[t].label) || t;
+}
+function pool(){
+  const out = [];
+  state.decks.forEach(function(d){
+    if (d === "mine"){
+      state.custom.forEach(function(c){ out.push({ text: c.text, tier: "mine" }); });
+    } else if (DECKS[d]){
+      DECKS[d].q.forEach(function(q){ out.push({ text: q, tier: d }); });
+    }
+  });
+  return out;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = byId("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1800);
+}
+function buzz(ms){ if (navigator.vibrate) { try { navigator.vibrate(ms || 8); } catch(e){} } }
+
+/* ---------------- home ---------------- */
+function renderDecks(){
+  const box = byId("deckChips");
+  box.innerHTML = "";
+  const counts = { warmup: DECKS.warmup.q.length, party: DECKS.party.q.length, spicy: DECKS.spicy.q.length, deep: DECKS.deep.q.length, mine: state.custom.length };
+  TIERS.forEach(function(d){
+    if (d === "mine" && state.custom.length === 0) return;
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.dataset.deck = d;
+    b.setAttribute("aria-pressed", state.decks.indexOf(d) > -1 ? "true" : "false");
+    b.innerHTML = '<span class="dot"></span>' + tierLabel(d) + " · " + counts[d];
+    b.addEventListener("click", function(){
+      const k = state.decks.indexOf(d);
+      if (k > -1){ if (state.decks.length > 1) state.decks.splice(k,1); }
+      else state.decks.push(d);
+      save(); renderDecks(); updateStart();
+    });
+    box.appendChild(b);
+  });
+  const total = pool().length;
+  byId("deckCount").textContent = total + " cards in the mix";
+}
+function renderPlayers(){
+  const box = byId("playerList");
+  box.innerHTML = "";
+  state.players.forEach(function(p, idx){
+    const t = document.createElement("span");
+    t.className = "ptag";
+    t.textContent = p.name;
+    const x = document.createElement("button");
+    x.type = "button";
+    x.textContent = "✕";
+    x.setAttribute("aria-label", "Remove " + p.name);
+    x.addEventListener("click", function(){
+      state.players.splice(idx,1); save(); renderPlayers(); updateStart();
+    });
+    t.appendChild(x);
+    box.appendChild(t);
+  });
+  $$("#modeSeg button").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false");
+  });
+  byId("modeHint").textContent = state.mode === "fingers"
+    ? "Everyone starts with 5 fingers. Did it? Put one down. Last one standing wins."
+    : "Count confessions. Nobody is out. Most stories wins.";
+  byId("modeSeg").style.display = state.players.length ? "flex" : "none";
+  byId("modeHint").style.display = state.players.length ? "block" : "none";
+  byId("mineCount").textContent = state.custom.length ? state.custom.length + " saved" : "";
+}
+function updateStart(){
+  const n = pool().length;
+  byId("startBtn").disabled = n === 0;
+  byId("startBtn").textContent = n ? "Start the game · " + n + " cards" : "Pick at least one deck";
+  byId("startBtn").style.opacity = n ? "1" : ".5";
+}
+
+function addPlayer(){
+  const input = byId("playerInput");
+  const name = input.value.trim().slice(0,18);
+  if (!name) return;
+  if (state.players.length >= 10) { toast("10 players is plenty"); return; }
+  state.players.push({ name: name, fingers: 5, points: 0 });
+  input.value = "";
+  save(); renderPlayers(); updateStart();
+}
+
+/* ---------------- screens ---------------- */
+function show(name){
+  ["home","play","end"].forEach(function(id){
+    byId(id).classList.toggle("hidden", id !== name);
+  });
+  window.scrollTo(0,0);
+}
+function startGame(scoring){
+  state.scoring = scoring !== false && state.players.length > 0;
+  const p = pool();
+  if (!p.length){ toast("Pick a deck first"); return; }
+  state.queue = shuffle(p);
+  state.i = 0;
+  state.played = 0;
+  show("play");
+  renderCard();
+  renderPlayPlayers();
+}
+
+function currentCard(){ return state.queue[state.i]; }
+
+function renderCard(){
+  const c = byId("card");
+  const item = currentCard();
+  if (!item) return;
+  c.dataset.tier = item.tier;
+  byId("tierLabel").textContent = tierLabel(item.tier);
+  byId("counter").textContent = (state.i + 1) + " / " + state.queue.length;
+  byId("statement").textContent = item.text;
+  byId("progressBar").style.width = Math.round(((state.i + 1) / state.queue.length) * 100) + "%";
+}
+function advance(dir){
+  if (state.locked) return;
+  state.locked = true;
+  const c = byId("card");
+  c.classList.add("out");
+  setTimeout(function(){
+    state.i += 1;
+    state.played += 1;
+    if (state.i >= state.queue.length){
+      c.classList.remove("out");
+      state.locked = false;
+      finish();
+      return;
+    }
+    renderCard();
+    renderPlayPlayers();
+    c.classList.remove("out");
+    c.classList.add("in");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ c.classList.remove("in"); }); });
+    setTimeout(function(){ state.locked = false; }, 220);
+  }, 190);
+  buzz(10);
+}
+function finish(){
+  const played = state.played + 1;
+  let line = played + " cards in one sitting. Not bad.";
+  if (state.scoring && state.players.length){
+    if (state.mode === "points"){
+      const sorted = state.players.slice().sort(function(a,b){ return b.points - a.points; });
+      line = "Most stories: " + sorted[0].name + " (" + sorted[0].points + "). " + played + " cards played.";
+    } else {
+      const alive = state.players.filter(function(p){ return p.fingers > 0; });
+      if (alive.length === 1) line = "Last one standing: " + alive[0].name + ". " + played + " cards played.";
+      else if (alive.length === 0) line = "Everyone is out. " + played + " cards played.";
+      else line = alive.map(function(p){ return p.name; }).join(", ") + " survived. " + played + " cards played.";
+    }
+  }
+  byId("endStats").textContent = line;
+  show("end");
+}
+
+function renderPlayPlayers(){
+  const row = byId("playersRow");
+  row.innerHTML = "";
+  if (!state.scoring || !state.players.length){ row.classList.add("hidden"); return; }
+  row.classList.remove("hidden");
+  state.players.forEach(function(p, idx){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pchip";
+    if (state.mode === "fingers" && p.fingers === 0) b.classList.add("out");
+    const sc = state.mode === "fingers"
+      ? '<span class="dots">' + [0,1,2,3,4].map(function(k){ return '<i class="' + (k < p.fingers ? "" : "gone") + '"></i>'; }).join("") + "</span>"
+      : '<span class="sc">' + p.points + (p.points === 1 ? " point" : " points") + "</span>";
+    b.innerHTML = '<span class="nm"></span>' + sc;
+    b.querySelector(".nm").textContent = p.name;
+    b.addEventListener("click", function(){
+      if (state.mode === "fingers"){
+        if (p.fingers === 0){ toast(p.name + " is already out"); return; }
+        p.fingers -= 1;
+        if (p.fingers === 0) toast(p.name + " is out");
+      } else {
+        p.points += 1;
+      }
+      buzz(8);
+      save();
+      renderPlayPlayers();
+      const chip = row.children[idx];
+      if (chip){ chip.classList.add("hit"); setTimeout(function(){ chip.classList.remove("hit"); }, 240); }
+    });
+    row.appendChild(b);
+  });
+}
+
+/* ---------------- add your own ---------------- */
+let sheetTier = "party";
+function renderTierChips(){
+  const box = byId("tierChips");
+  box.innerHTML = "";
+  ["warmup","party","spicy","deep"].forEach(function(t){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.dataset.deck = t;
+    b.setAttribute("aria-pressed", t === sheetTier ? "true" : "false");
+    b.textContent = tierLabel(t);
+    b.addEventListener("click", function(){ sheetTier = t; renderTierChips(); });
+    box.appendChild(b);
+  });
+}
+function cleanQuestion(raw){
+  let t = String(raw || "").replace(/\s+/g, " ").trim();
+  t = t.replace(/^never\s+have\s+i\s+ever\s*/i, "");
+  t = t.replace(/^i\s+(have\s+)?/i, "");
+  t = t.replace(/[.!?]+$/, "");
+  return t.slice(0, 160).trim();
+}
+function updatePreview(){
+  const t = cleanQuestion(byId("qInput").value);
+  byId("qPreview").innerHTML = "Never have I ever <b></b>";
+  byId("qPreview").querySelector("b").textContent = t ? t + "." : "…";
+}
+function renderMine(){
+  const wrap = byId("mineWrap");
+  const list = byId("mineList");
+  list.innerHTML = "";
+  if (!state.custom.length){ wrap.classList.add("hidden"); return; }
+  wrap.classList.remove("hidden");
+  byId("mineCount2").textContent = state.custom.length + " saved";
+  state.custom.slice().reverse().forEach(function(c){
+    const item = document.createElement("div");
+    item.className = "myitem";
+    const span = document.createElement("span");
+    span.textContent = c.text;
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "✕";
+    del.setAttribute("aria-label", "Delete question");
+    del.addEventListener("click", function(){
+      state.custom = state.custom.filter(function(x){ return x.id !== c.id; });
+      save(); renderMine(); renderDecks(); renderPlayers(); updateStart();
+      if (state.decks.indexOf("mine") > -1 && state.custom.length === 0){
+        state.decks = state.decks.filter(function(d){ return d !== "mine"; });
+        save(); renderDecks();
+      }
+      toast("Deleted");
+    });
+    item.appendChild(span); item.appendChild(del);
+    list.appendChild(item);
+  });
+}
+function openSheet(){
+  byId("sheet").classList.remove("hidden");
+  renderTierChips();
+  renderMine();
+  updatePreview();
+  setTimeout(function(){ byId("qInput").focus(); }, 120);
+}
+function closeSheet(){
+  byId("sheet").classList.add("hidden");
+  byId("qInput").value = "";
+  updatePreview();
+}
+function saveQuestion(){
+  const text = cleanQuestion(byId("qInput").value);
+  if (text.length < 4){ toast("Write a bit more first"); return; }
+  const entry = { id: "q" + Date.now(), text: text, tier: sheetTier };
+  state.custom.push(entry);
+  if (state.decks.indexOf("mine") === -1) state.decks.push("mine");
+  save();
+  renderDecks(); renderPlayers(); updateStart(); renderMine();
+  byId("qInput").value = "";
+  updatePreview();
+  if (!byId("play").classList.contains("hidden") && state.queue.length){
+    const item = { text: text, tier: "mine" };
+    const at = Math.min(state.i + 1 + Math.floor(Math.random() * Math.max(1, state.queue.length - state.i - 1)), state.queue.length);
+    state.queue.splice(at, 0, item);
+    byId("counter").textContent = (state.i + 1) + " / " + state.queue.length;
+    toast("Added to this round");
+    closeSheet();
+  } else {
+    toast("Saved to your deck");
+  }
+}
+
+/* ---------------- wiring ---------------- */
+byId("addPlayer").addEventListener("click", addPlayer);
+byId("playerInput").addEventListener("keydown", function(e){ if (e.key === "Enter") addPlayer(); });
+byId("startBtn").addEventListener("click", function(){ startGame(true); });
+byId("quickBtn").addEventListener("click", function(){ startGame(false); });
+byId("openAdd").addEventListener("click", openSheet);
+byId("addTop").addEventListener("click", openSheet);
+byId("addTop2").addEventListener("click", openSheet);
+byId("sheetCancel").addEventListener("click", closeSheet);
+byId("sheetBackdrop").addEventListener("click", closeSheet);
+byId("sheetSave").addEventListener("click", saveQuestion);
+byId("qInput").addEventListener("input", updatePreview);
+byId("qInput").addEventListener("keydown", function(e){
+  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) saveQuestion();
+});
+byId("nextBtn").addEventListener("click", function(){ advance(1); });
+byId("skipBtn").addEventListener("click", function(){ advance(1); });
+byId("backBtn").addEventListener("click", function(){ show("home"); });
+byId("backBtn2").addEventListener("click", function(){ show("home"); });
+byId("homeBtn").addEventListener("click", function(){ show("home"); renderDecks(); updateStart(); });
+byId("againBtn").addEventListener("click", function(){
+  state.queue = shuffle(pool());
+  state.i = 0; state.played = 0;
+  show("play"); renderCard(); renderPlayPlayers();
+});
+byId("card").addEventListener("click", function(){ advance(1); });
+
+$$("#modeSeg button").forEach(function(b){
+  b.addEventListener("click", function(){
+    state.mode = b.dataset.mode;
+    save();
+    renderPlayers();
+    if (!byId("play").classList.contains("hidden")) renderPlayPlayers();
+  });
+});
+
+/* swipe on the card */
+(function(){
+  let sx = 0, sy = 0, moved = false;
+  const c = byId("card");
+  c.addEventListener("touchstart", function(e){
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; moved = false;
+  }, { passive: true });
+  c.addEventListener("touchmove", function(e){
+    const t = e.touches[0];
+    if (Math.abs(t.clientX - sx) > 12 && Math.abs(t.clientX - sx) > Math.abs(t.clientY - sy)) moved = true;
+  }, { passive: true });
+  c.addEventListener("touchend", function(e){
+    if (!moved) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx;
+    if (dx < -45){ e.preventDefault(); advance(1); }
+  }, { passive: false });
+})();
+
+document.addEventListener("keydown", function(e){
+  const playVisible = !byId("play").classList.contains("hidden");
+  if (!byId("sheet").classList.contains("hidden")){
+    if (e.key === "Escape") closeSheet();
+    return;
+  }
+  if (playVisible && (e.key === "ArrowRight" || e.key === " " || e.key === "Enter")){
+    e.preventDefault(); advance(1);
+  }
+});
+
+/* boot */
+renderDecks(); renderPlayers(); renderMine(); updateStart(); renderTierChips(); updatePreview();
+if (location.hash === "#play"){ startGame(true); }
+</script>
+</body>
+</html>
